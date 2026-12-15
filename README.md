@@ -4,6 +4,13 @@ An end-to-end pipeline that turns LinkedIn's creator analytics export into a wee
 
 **Flow:** LinkedIn export (.xlsx) → `pipeline.py` (pandas cleaning) → MySQL → SQL views → CSV → Power BI
 
+## Dashboard
+![Power BI dashboard overview: KPI cards, daily impressions, new followers by month](docs/dashboard-overview.png)
+
+![Recent posts table with per-post engagement rate](docs/dashboard-recent-posts.png)
+
+*Screenshots use dummy data.*
+
 ## What it does
 - **Cleans a messy Excel export** with pandas: multi-row headers, title rows, text dates, percentages like `'< 1%'`, and durations like `'17m 1s'`.
 - **Loads into MySQL with upserts** (`INSERT ... ON DUPLICATE KEY UPDATE`), so re-running overlapping weekly and yearly exports never duplicates rows and always keeps LinkedIn's latest revised numbers.
